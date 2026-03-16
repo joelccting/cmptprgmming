@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
 typedef struct node
 {
@@ -59,15 +60,15 @@ void insert(Node *h, char *s)
     h->next = p;
 }
 
-void print(Node *h)
-{
-    Node *p = h->next;
-    while (p)
-    {
-        printf("%s ", p->word);
-        p = p->next;
-    }
-}
+// void print(Node *h)
+// {
+//     Node *p = h->next;
+//     while (p)
+//     {
+//         printf("%s ", p->word);
+//         p = p->next;
+//     }
+// }
 
 void destroy(Node *h)
 {
@@ -86,13 +87,14 @@ void destroy(Node *h)
 int main()
 {
     char ibuf[1001], word[51];
+    // char obuf[1001] = {0};
     Node *head = (Node *)malloc(sizeof(Node));
     head->next = NULL;
 
     // while (scanf("%[^\n]", ibuf))
     while (fgets(ibuf, 1001, stdin))
     {
-        if (!strcmp(ibuf, "0\n"))
+        if (!strncmp(ibuf, "0", 1))
         {
             break;
         }
@@ -116,7 +118,7 @@ int main()
         int i = 0, j = 0;
         while (ibuf[i])
         {
-            if (((ibuf[i] <= 'Z') && (ibuf[i] >= 'A')) || ((ibuf[i] <= 'z') && (ibuf[i] >= 'a')))
+            if (isalpha(ibuf[i]))
             {
                 word[j] = ibuf[i];
                 ++i;
@@ -132,22 +134,30 @@ int main()
                     if (-1 == v)
                     {
                         printf("%s", word);
+                        // strcat(obuf, word);
                         insert(head, word);
                     }
                     else
                     {
+                        // char num[80];
                         printf("%d", v);
+                        // sprintf(num, "%d", v);
+                        // strcat(obuf, num);
                     }
 
                     j = 0;
                 }
 
+                // char punc[80];
                 printf("%c", ibuf[i++]);
+                // sprintf(punc, "%c", ibuf[i++]);
+                // strcat(obuf, punc);
             }
         }
     }
 
     // print(head);
+    // printf("%s", obuf);
 
     destroy(head);
 
